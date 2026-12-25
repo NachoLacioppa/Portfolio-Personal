@@ -15,7 +15,7 @@ defineProps({
       </p>
     </div>
     <div>
-      <h2>{{ job.role }}</h2>
+      <h3>{{ job.role }}</h3>
       <p class="company">
         <a :href="job.url">{{ job.company }}</a>
       </p>
@@ -33,12 +33,12 @@ article {
   border-top: 1px solid var(--line);
 }
 
-article:first-child {
+article:first-of-type {
   padding-top: 0;
   border-top: 0;
 }
 
-h2 {
+h3 {
   font-size: 26px;
 }
 

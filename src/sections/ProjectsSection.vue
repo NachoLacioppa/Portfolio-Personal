@@ -4,10 +4,8 @@ import { projects } from '../data/projects'
 </script>
 
 <template>
-  <section class="band band--blue">
-    <h1>Proyectos</h1>
-  </section>
-  <section class="band">
+  <section class="band band--alt">
+    <h2 class="title">Proyectos</h2>
     <ProjectCard v-for="project in projects" :key="project.title" :project="project" />
   </section>
 </template>

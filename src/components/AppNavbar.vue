@@ -1,21 +1,37 @@
 <script setup>
+import { useActiveSection } from '../composables/useActiveSection'
 import AppIcon from './AppIcon.vue'
 import ThemeToggle from './ThemeToggle.vue'
 
 const links = [
-  { to: '/experiencia', label: 'Experiencia', icon: 'briefcase' },
-  { to: '/informacion', label: 'Más información', icon: 'info' },
-  { to: '/proyectos', label: 'Proyectos', icon: 'code' },
+  { id: 'experiencia', label: 'Experiencia', icon: 'briefcase' },
+  { id: 'informacion', label: 'Más información', icon: 'info' },
+  { id: 'proyectos', label: 'Proyectos', icon: 'code' },
 ]
+
+const active = useActiveSection(['inicio', ...links.map((link) => link.id)])
 </script>
 
 <template>
   <header>
-    <RouterLink class="home" to="/" aria-label="Inicio" title="Inicio"><AppIcon name="home" /></RouterLink>
+    <a
+      class="home"
+      href="#inicio"
+      aria-label="Inicio"
+      title="Inicio"
+      :aria-current="active === 'inicio' ? 'location' : null"
+    >
+      <AppIcon name="home" />
+    </a>
     <nav aria-label="Principal">
-      <RouterLink v-for="link in links" :key="link.to" :to="link.to">
+      <a
+        v-for="link in links"
+        :key="link.id"
+        :href="`#${link.id}`"
+        :aria-current="active === link.id ? 'location' : null"
+      >
         <AppIcon :name="link.icon" />{{ link.label }}
-      </RouterLink>
+      </a>
     </nav>
     <ThemeToggle />
   </header>
@@ -41,6 +57,7 @@ a {
   padding: 8px 0;
   color: var(--ink);
   text-decoration: none;
+  transition: color 0.2s, box-shadow 0.2s;
 }
 
 .home {
@@ -61,11 +78,11 @@ nav a {
 }
 
 a:hover,
-.home.router-link-exact-active {
+.home[aria-current] {
   color: var(--accent);
 }
 
-nav .router-link-active {
+nav a[aria-current] {
   color: var(--accent);
   box-shadow: inset 0 -2px 0 var(--accent);
 }

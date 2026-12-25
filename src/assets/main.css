@@ -6,6 +6,7 @@
   --orange: #e8501f;
 
   --paper: #ffffff;
+  --paper-alt: #f3f5fc;
   --ink: #121a33;
   --ink-soft: #4d556e;
   --line: #dcdfe8;
@@ -27,6 +28,7 @@
   color-scheme: dark;
 
   --paper: #10162a;
+  --paper-alt: #161e38;
   --ink: #e9ecf6;
   --ink-soft: #a7afc8;
   --line: #2c3553;
@@ -44,6 +46,12 @@
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Alto del menú fijo */
+  scroll-padding-top: 64px;
 }
 
 body {
@@ -66,6 +74,7 @@ main {
 h1,
 h2,
 h3,
+h4,
 p,
 ul,
 ol {
@@ -80,7 +89,8 @@ ol {
 
 h1,
 h2,
-h3 {
+h3,
+h4 {
   line-height: 1.15;
   letter-spacing: -0.02em;
   text-wrap: balance;
@@ -96,7 +106,8 @@ h2 {
   font-weight: 650;
 }
 
-h3 {
+h3,
+h4 {
   font-size: 20px;
   font-weight: 600;
 }
@@ -127,6 +138,15 @@ a:hover {
 /* Franja a todo el ancho con el contenido centrado */
 .band {
   padding: clamp(48px, 6vw, 88px) max(var(--gutter), calc((100% - 1160px) / 2));
+}
+
+.band--alt {
+  background: var(--paper-alt);
+}
+
+.title {
+  margin-bottom: clamp(36px, 4vw, 56px);
+  font-size: clamp(34px, 4.6vw, 52px);
 }
 
 .band--blue {
@@ -175,6 +195,10 @@ a:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   * {
     transition: none !important;
   }
