@@ -10,8 +10,7 @@
   },
   "dependencies": {
     "@fontsource-variable/ibm-plex-sans": "^5.3.1",
-    "vue": "^3.5.48",
-    "vue-router": "^5.7.7"
+    "vue": "^3.5.48"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.1.2",

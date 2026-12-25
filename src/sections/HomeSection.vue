@@ -4,23 +4,24 @@ import { about, cvUrl } from '../data/profile'
 </script>
 
 <template>
-  <section class="band band--blue hero">
-    <div>
-      <h1>Ignacio Lacioppa</h1>
-      <p class="role">Programador y analista</p>
-      <div class="actions">
-        <a :href="cvUrl" class="button">Descargá mi CV</a>
-        <RouterLink to="/proyectos" class="button button--outline">Ver proyectos</RouterLink>
+  <section>
+    <div class="band band--blue hero">
+      <div>
+        <h1>Ignacio Lacioppa</h1>
+        <p class="role">Programador y analista</p>
+        <div class="actions">
+          <a :href="cvUrl" class="button">Descargá mi CV</a>
+          <a href="#proyectos" class="button button--outline">Ver proyectos</a>
+        </div>
+      </div>
+      <div class="about">
+        <h2>Sobre mí</h2>
+        <p v-for="text in about" :key="text">{{ text }}</p>
       </div>
     </div>
-    <div class="about">
-      <h2>Sobre mí</h2>
-      <p v-for="text in about" :key="text">{{ text }}</p>
+    <div class="band">
+      <CareerTimeline />
     </div>
-  </section>
-  <section class="band">
-    <CareerTimeline />
-    <p class="more"><RouterLink to="/experiencia">Ver la experiencia en detalle</RouterLink></p>
   </section>
 </template>
 
@@ -51,11 +52,6 @@ import { about, cvUrl } from '../data/profile'
 
 .about p {
   margin-top: 14px;
-}
-
-.more {
-  margin-top: 28px;
-  font-weight: 600;
 }
 
 @media (max-width: 767px) {
