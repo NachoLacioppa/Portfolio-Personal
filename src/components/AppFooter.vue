@@ -26,7 +26,7 @@ footer {
   gap: 20px 40px;
   padding-block: 44px;
   color: white;
-  background: var(--ink);
+  background: var(--footer);
 }
 
 ul {

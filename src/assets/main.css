@@ -1,19 +1,43 @@
 :root {
+  color-scheme: light;
+
   --blue: #2447d8;
   --blue-deep: #1a35a8;
   --orange: #e8501f;
-  --teal: #0b8f7e;
+
+  --paper: #ffffff;
   --ink: #121a33;
   --ink-soft: #4d556e;
   --line: #dcdfe8;
-  --paper: #ffffff;
+  --accent: var(--blue);
+  --accent-strong: var(--blue-deep);
+  --band: var(--blue);
+  --footer: #121a33;
+  --track: #e3e8ff;
 
   /* Áreas de trabajo (gráfico de trayectoria y experiencia) */
   --area-soporte: var(--blue);
   --area-desarrollo: var(--orange);
-  --area-hardware: var(--teal);
+  --area-hardware: #0b8f7e;
 
   --gutter: max(5vw, 20px);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --paper: #10162a;
+  --ink: #e9ecf6;
+  --ink-soft: #a7afc8;
+  --line: #2c3553;
+  --accent: #9db0ff;
+  --accent-strong: #c3ceff;
+  --band: #1f3bb3;
+  --footer: #0a0f1f;
+  --track: #28325a;
+
+  --area-soporte: #5b7bf5;
+  --area-hardware: #12998a;
 }
 
 *,
@@ -87,12 +111,12 @@ img {
 }
 
 a {
-  color: var(--blue);
+  color: var(--accent);
   text-underline-offset: 0.2em;
 }
 
 a:hover {
-  color: var(--blue-deep);
+  color: var(--accent-strong);
 }
 
 :focus-visible {
@@ -107,7 +131,7 @@ a:hover {
 
 .band--blue {
   color: white;
-  background: var(--blue);
+  background: var(--band);
 }
 
 .band--blue :focus-visible {

@@ -6,6 +6,15 @@
     <meta name="description" content="Portfolio de Ignacio Lacioppa, desarrollador Full Stack de Buenos Aires." />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <title>Lacioppa Ignacio | Portfolio</title>
+    <script>
+      // Aplica el modo elegido antes de pintar la página.
+      let theme
+      try {
+        theme = localStorage.getItem('theme')
+      } catch {}
+      document.documentElement.dataset.theme =
+        theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+    </script>
   </head>
   <body>
     <div id="app"></div>

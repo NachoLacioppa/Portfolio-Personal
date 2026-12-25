@@ -32,13 +32,13 @@ defineProps({
 
 .track {
   height: 10px;
-  background: #e3e8ff;
+  background: var(--track);
   border-radius: 4px;
 }
 
 .fill {
   height: 100%;
-  background: var(--blue);
+  background: var(--area-soporte);
   border-radius: 4px;
 }
 
