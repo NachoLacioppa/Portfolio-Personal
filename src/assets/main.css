@@ -22,6 +22,7 @@
   --area-hardware: #0b8f7e;
 
   --gutter: max(5vw, 20px);
+  --header-height: 66px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -51,8 +52,7 @@
 
 html {
   scroll-behavior: smooth;
-  /* Alto del menú fijo */
-  scroll-padding-top: 64px;
+  scroll-padding-top: calc(var(--header-height) - 2px);
 }
 
 body {

@@ -3,8 +3,8 @@
 const observer = new IntersectionObserver(
   (entries) => {
     for (const { isIntersecting, boundingClientRect, target } of entries) {
-      // Lo que quedó por encima (al recargar a mitad de página) se muestra directo.
-      if (!isIntersecting && boundingClientRect.bottom > 0) continue
+      // Al cargar, también se muestra lo que ya está a la vista o quedó por encima.
+      if (!isIntersecting && boundingClientRect.top > window.innerHeight) continue
       target.classList.add('reveal--visible')
       observer.unobserve(target)
     }
