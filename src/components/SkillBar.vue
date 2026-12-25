@@ -16,7 +16,7 @@ defineProps({
       aria-valuemin="0"
       aria-valuemax="100"
     >
-      <div class="fill" :style="{ width: `${level}%` }" />
+      <div class="fill draw" :style="{ width: `${level}%` }" />
     </div>
   </div>
 </template>

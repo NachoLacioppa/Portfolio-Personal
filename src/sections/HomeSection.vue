@@ -6,7 +6,7 @@ import { about, cvUrl } from '../data/profile'
 <template>
   <section>
     <div class="band band--blue hero">
-      <div>
+      <div v-reveal>
         <h1>Ignacio Lacioppa</h1>
         <p class="role">Programador y analista</p>
         <div class="actions">
@@ -14,7 +14,7 @@ import { about, cvUrl } from '../data/profile'
           <a href="#proyectos" class="button button--outline">Ver proyectos</a>
         </div>
       </div>
-      <div class="about">
+      <div v-reveal="150" class="about">
         <h2>Sobre mí</h2>
         <p v-for="text in about" :key="text">{{ text }}</p>
       </div>
