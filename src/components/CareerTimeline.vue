@@ -71,7 +71,6 @@ const rows = computed(() =>
 
 <style scoped>
 figure {
-  container-type: inline-size;
   margin: 0;
 }
 
@@ -81,7 +80,7 @@ figcaption {
   align-items: baseline;
   justify-content: space-between;
   gap: 12px 32px;
-  margin-bottom: 20px;
+  margin-bottom: 28px;
 }
 
 .legend {
@@ -101,13 +100,13 @@ figcaption {
 
 .row {
   display: grid;
-  grid-template-columns: 190px minmax(0, 1fr) 150px;
-  column-gap: 16px;
+  grid-template-columns: 270px minmax(0, 1fr) 190px;
+  column-gap: 24px;
   align-items: center;
 }
 
 .label {
-  padding: 5px 0;
+  padding: 9px 0;
   line-height: 1.3;
 }
 
@@ -163,7 +162,7 @@ figcaption {
   transform: translateX(-50%);
 }
 
-@container (max-width: 539px) {
+@media (max-width: 900px) {
   .row {
     grid-template-columns: minmax(0, 1fr) auto;
   }
