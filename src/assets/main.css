@@ -1,0 +1,157 @@
+:root {
+  --blue: #2447d8;
+  --blue-deep: #1a35a8;
+  --orange: #e8501f;
+  --teal: #0b8f7e;
+  --ink: #121a33;
+  --ink-soft: #4d556e;
+  --line: #dcdfe8;
+  --paper: #ffffff;
+
+  /* Áreas de trabajo (gráfico de trayectoria y experiencia) */
+  --area-soporte: var(--blue);
+  --area-desarrollo: var(--orange);
+  --area-hardware: var(--teal);
+
+  --gutter: max(5vw, 20px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font: 17px/1.6 'IBM Plex Sans Variable', 'Segoe UI', sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(40px, 6vw, 68px);
+  font-weight: 650;
+}
+
+h2 {
+  font-size: clamp(27px, 3vw, 36px);
+  font-weight: 650;
+}
+
+h3 {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+p {
+  max-width: 66ch;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--blue);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--blue-deep);
+}
+
+:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+
+/* Franja a todo el ancho con el contenido centrado */
+.band {
+  padding: clamp(48px, 6vw, 88px) max(var(--gutter), calc((100% - 1160px) / 2));
+}
+
+.band--blue {
+  color: white;
+  background: var(--blue);
+}
+
+.band--blue :focus-visible {
+  outline-color: white;
+}
+
+.button {
+  display: inline-block;
+  padding: 12px 22px;
+  font-weight: 600;
+  text-decoration: none;
+  color: white;
+  background: var(--blue);
+  border: 2px solid var(--blue);
+  border-radius: 6px;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.button:hover {
+  color: white;
+  background: var(--blue-deep);
+}
+
+.band--blue .button {
+  color: var(--blue-deep);
+  background: white;
+  border-color: white;
+}
+
+.band--blue .button:hover {
+  background: #e3e8ff;
+}
+
+.band--blue .button--outline {
+  color: white;
+  background: transparent;
+}
+
+.band--blue .button--outline:hover {
+  background: var(--blue-deep);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
