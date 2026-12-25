@@ -1,16 +1,20 @@
 <script setup>
+import AppIcon from './AppIcon.vue'
+
 const links = [
-  { to: '/experiencia', label: 'Experiencia' },
-  { to: '/informacion', label: 'Más información' },
-  { to: '/proyectos', label: 'Proyectos' },
+  { to: '/experiencia', label: 'Experiencia', icon: 'briefcase' },
+  { to: '/informacion', label: 'Más información', icon: 'info' },
+  { to: '/proyectos', label: 'Proyectos', icon: 'code' },
 ]
 </script>
 
 <template>
   <header>
-    <RouterLink class="brand" to="/">Ignacio Lacioppa</RouterLink>
+    <RouterLink class="home" to="/" aria-label="Inicio" title="Inicio"><AppIcon name="home" /></RouterLink>
     <nav aria-label="Principal">
-      <RouterLink v-for="link in links" :key="link.to" :to="link.to">{{ link.label }}</RouterLink>
+      <RouterLink v-for="link in links" :key="link.to" :to="link.to">
+        <AppIcon :name="link.icon" />{{ link.label }}
+      </RouterLink>
     </nav>
   </header>
 </template>
@@ -21,26 +25,25 @@ header {
   top: 0;
   z-index: 1;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  column-gap: 32px;
+  gap: 16px;
   padding: 10px max(var(--gutter), calc((100% - 1160px) / 2));
   background: var(--paper);
   border-bottom: 1px solid var(--line);
 }
 
 a {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   padding: 8px 0;
   color: var(--ink);
   text-decoration: none;
 }
 
-.brand {
-  font-size: 19px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+.home {
+  font-size: 22px;
 }
 
 nav {
@@ -55,7 +58,8 @@ nav a {
   box-shadow: inset 0 0 0 var(--blue);
 }
 
-a:hover {
+a:hover,
+.home.router-link-exact-active {
   color: var(--blue);
 }
 
@@ -65,16 +69,19 @@ nav .router-link-active {
 }
 
 @media (max-width: 575px) {
-  header {
-    position: static;
-  }
-
   nav {
-    gap: 20px;
+    gap: 16px;
   }
 
+  /* En el celular no entran en una fila con el icono al costado */
   nav a {
-    font-size: 15px;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 13px;
+  }
+
+  nav .icon {
+    font-size: 17px;
   }
 }
 </style>
