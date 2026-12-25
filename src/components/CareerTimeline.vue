@@ -32,7 +32,7 @@ const rows = computed(() =>
 
 <template>
   <figure>
-    <figcaption>
+    <figcaption v-reveal>
       <h2>Mi trayectoria</h2>
       <ul class="legend">
         <li v-for="(label, area) in areas" :key="area">
@@ -42,7 +42,7 @@ const rows = computed(() =>
     </figcaption>
 
     <ol>
-      <li v-for="job in rows" :key="job.company" class="row">
+      <li v-for="(job, index) in rows" :key="job.company" v-reveal="index * 130" class="row">
         <div class="label">
           <strong>{{ job.company }}</strong>
           <span>{{ job.role }}</span>
@@ -52,7 +52,7 @@ const rows = computed(() =>
           <span
             v-for="bar in job.bars"
             :key="bar.left"
-            class="bar"
+            class="bar draw"
             :title="job.period"
             :style="{ ...bar, background: `var(--area-${job.area})` }"
           />
@@ -61,7 +61,7 @@ const rows = computed(() =>
       </li>
     </ol>
 
-    <div class="row axis" aria-hidden="true">
+    <div v-reveal class="row axis" aria-hidden="true">
       <div class="track">
         <span v-for="tick in ticks" :key="tick" :style="{ left: `${percent(tick)}%` }">{{ tick }}</span>
       </div>

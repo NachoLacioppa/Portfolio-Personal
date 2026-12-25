@@ -7,16 +7,16 @@ import { about, cvUrl } from '../data/profile'
   <section>
     <div class="band band--blue hero">
       <div>
-        <h1>Ignacio Lacioppa</h1>
-        <p class="role">Programador y analista</p>
-        <div class="actions">
+        <h1 v-reveal>Ignacio Lacioppa</h1>
+        <p v-reveal="200" class="role">Programador y analista</p>
+        <div v-reveal="400" class="actions">
           <a :href="cvUrl" class="button">Descargá mi CV</a>
           <a href="#proyectos" class="button button--outline">Ver proyectos</a>
         </div>
       </div>
       <div class="about">
-        <h2>Sobre mí</h2>
-        <p v-for="text in about" :key="text">{{ text }}</p>
+        <h2 v-reveal="200">Sobre mí</h2>
+        <p v-for="(text, index) in about" :key="text" v-reveal="350 + index * 150">{{ text }}</p>
       </div>
     </div>
     <div class="band">

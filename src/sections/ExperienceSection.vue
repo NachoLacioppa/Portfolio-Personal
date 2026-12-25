@@ -5,7 +5,7 @@ import { jobs } from '../data/experience'
 
 <template>
   <section class="band band--alt">
-    <h2 class="title">Experiencia laboral</h2>
+    <h2 v-reveal class="title">Experiencia laboral</h2>
     <ExperienceItem v-for="job in jobs" :key="job.company" :job="job" />
   </section>
 </template>
