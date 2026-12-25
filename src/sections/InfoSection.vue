@@ -12,7 +12,7 @@ import { abilities, education, skillGroups } from '../data/info'
       <div>
         <div v-for="group in skillGroups" :key="group.title" class="group">
           <h4 v-reveal>{{ group.title }}</h4>
-          <SkillBar v-for="(skill, index) in group.skills" :key="skill.name" v-reveal="index * 60" v-bind="skill" />
+          <SkillBar v-for="(skill, index) in group.skills" :key="skill.name" v-reveal="index * 120" v-bind="skill" />
         </div>
       </div>
     </div>
@@ -20,10 +20,10 @@ import { abilities, education, skillGroups } from '../data/info'
     <div class="split">
       <h3 v-reveal>Educación</h3>
       <div>
-        <article v-for="item in education" :key="item.title" v-reveal class="group">
-          <h4>{{ item.title }}</h4>
-          <p class="date">{{ item.date }}</p>
-          <p>{{ item.description }}</p>
+        <article v-for="item in education" :key="item.title" class="group">
+          <h4 v-reveal>{{ item.title }}</h4>
+          <p v-reveal="150" class="date">{{ item.date }}</p>
+          <p v-reveal="300">{{ item.description }}</p>
         </article>
       </div>
     </div>
@@ -31,7 +31,7 @@ import { abilities, education, skillGroups } from '../data/info'
     <div class="split">
       <h3 v-reveal>Habilidades</h3>
       <ul>
-        <li v-for="(ability, index) in abilities" :key="ability" v-reveal="index * 60">{{ ability }}</li>
+        <li v-for="(ability, index) in abilities" :key="ability" v-reveal="index * 120">{{ ability }}</li>
       </ul>
     </div>
   </section>

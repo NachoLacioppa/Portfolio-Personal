@@ -42,7 +42,7 @@ const rows = computed(() =>
     </figcaption>
 
     <ol>
-      <li v-for="(job, index) in rows" :key="job.company" v-reveal="index * 70" class="row">
+      <li v-for="(job, index) in rows" :key="job.company" v-reveal="index * 130" class="row">
         <div class="label">
           <strong>{{ job.company }}</strong>
           <span>{{ job.role }}</span>

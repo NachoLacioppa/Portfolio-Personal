@@ -9,17 +9,17 @@ defineProps({
 <template>
   <article>
     <div class="meta">
-      <p class="period">{{ job.period.replace(' | ', '\n') }}</p>
-      <p class="area">
+      <p v-reveal class="period">{{ job.period.replace(' | ', '\n') }}</p>
+      <p v-reveal="150" class="area">
         <span class="swatch" :style="{ background: `var(--area-${job.area})` }" />{{ areas[job.area] }}
       </p>
     </div>
     <div>
-      <h3>{{ job.role }}</h3>
-      <p class="company">
+      <h3 v-reveal>{{ job.role }}</h3>
+      <p v-reveal="150" class="company">
         <a :href="job.url">{{ job.company }}</a>
       </p>
-      <p v-for="text in job.description" :key="text">{{ text }}</p>
+      <p v-for="(text, index) in job.description" :key="text" v-reveal="300 + index * 150">{{ text }}</p>
     </div>
   </article>
 </template>

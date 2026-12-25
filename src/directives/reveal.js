@@ -1,4 +1,4 @@
-// v-reveal: muestra el elemento con suavidad cuando entra en pantalla.
+// v-reveal: muestra el elemento con un fade in cuando entra en pantalla.
 // El valor opcional es la demora en milisegundos: v-reveal="120".
 const observer = new IntersectionObserver(
   (entries) => {
@@ -9,7 +9,7 @@ const observer = new IntersectionObserver(
       observer.unobserve(target)
     }
   },
-  { rootMargin: '0px 0px -10% 0px' },
+  { rootMargin: '0px 0px -15% 0px' },
 )
 
 export default {

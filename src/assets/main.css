@@ -199,10 +199,10 @@ a:hover {
 
 .reveal {
   opacity: 0;
-  transform: translateY(28px);
+  transform: translateY(10px);
   transition:
-    opacity 0.8s ease var(--reveal-delay, 0ms),
-    transform 0.9s var(--ease) var(--reveal-delay, 0ms);
+    opacity 1.4s ease-in-out var(--reveal-delay, 0ms),
+    transform 1.4s var(--ease) var(--reveal-delay, 0ms);
 }
 
 .reveal--visible {
@@ -213,7 +213,7 @@ a:hover {
 /* Barras que se dibujan de izquierda a derecha dentro de un v-reveal */
 .reveal .draw {
   clip-path: inset(0 100% 0 0);
-  transition: clip-path 1.1s var(--ease) calc(var(--reveal-delay, 0ms) + 200ms);
+  transition: clip-path 1.4s var(--ease) calc(var(--reveal-delay, 0ms) + 200ms);
 }
 
 .reveal--visible .draw {
@@ -226,6 +226,7 @@ a:hover {
     opacity: 1;
     transform: none;
     clip-path: none;
+    transition: none;
   }
 }
 

@@ -6,11 +6,13 @@ defineProps({
 
 <template>
   <article>
-    <img :src="project.image" :alt="`Captura de ${project.title}`" />
+    <img v-reveal :src="project.image" :alt="`Captura de ${project.title}`" />
     <div>
-      <h3>{{ project.title }}</h3>
-      <p>{{ project.description }}</p>
-      <a :href="project.url" class="button">{{ project.linkLabel }}</a>
+      <h3 v-reveal="200">{{ project.title }}</h3>
+      <p v-reveal="350">{{ project.description }}</p>
+      <div v-reveal="500">
+        <a :href="project.url" class="button">{{ project.linkLabel }}</a>
+      </div>
     </div>
   </article>
 </template>
