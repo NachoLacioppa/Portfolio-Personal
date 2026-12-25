@@ -1,5 +1,6 @@
 <script setup>
 import AppIcon from './AppIcon.vue'
+import ThemeToggle from './ThemeToggle.vue'
 
 const links = [
   { to: '/experiencia', label: 'Experiencia', icon: 'briefcase' },
@@ -16,6 +17,7 @@ const links = [
         <AppIcon :name="link.icon" />{{ link.label }}
       </RouterLink>
     </nav>
+    <ThemeToggle />
   </header>
 </template>
 
@@ -26,8 +28,7 @@ header {
   z-index: 1;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  gap: 20px;
   padding: 10px max(var(--gutter), calc((100% - 1160px) / 2));
   background: var(--paper);
   border-bottom: 1px solid var(--line);
@@ -49,28 +50,34 @@ a {
 nav {
   display: flex;
   gap: 28px;
+  margin-left: auto;
 }
 
 nav a {
   font-size: 16px;
   white-space: nowrap;
   font-weight: 500;
-  box-shadow: inset 0 0 0 var(--blue);
+  box-shadow: inset 0 0 0 var(--accent);
 }
 
 a:hover,
 .home.router-link-exact-active {
-  color: var(--blue);
+  color: var(--accent);
 }
 
 nav .router-link-active {
-  color: var(--blue);
-  box-shadow: inset 0 -2px 0 var(--blue);
+  color: var(--accent);
+  box-shadow: inset 0 -2px 0 var(--accent);
 }
 
 @media (max-width: 575px) {
+  header {
+    gap: 10px;
+    padding-inline: 16px;
+  }
+
   nav {
-    gap: 16px;
+    gap: 10px;
   }
 
   /* En el celular no entran en una fila con el icono al costado */
@@ -82,6 +89,14 @@ nav .router-link-active {
 
   nav .icon {
     font-size: 17px;
+  }
+}
+
+@media (max-width: 359px) {
+  nav a {
+    font-size: 12px;
+    text-align: center;
+    white-space: normal;
   }
 }
 </style>

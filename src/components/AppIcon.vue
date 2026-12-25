@@ -6,8 +6,10 @@ import home from '../assets/icons/home.svg?raw'
 import info from '../assets/icons/information-circle-outline.svg?raw'
 import linkedin from '../assets/icons/logo-linkedin.svg?raw'
 import mail from '../assets/icons/mail-outline.svg?raw'
+import moon from '../assets/icons/moon-outline.svg?raw'
+import sun from '../assets/icons/sunny-outline.svg?raw'
 
-const icons = { briefcase, code, github, home, info, linkedin, mail }
+const icons = { briefcase, code, github, home, info, linkedin, mail, moon, sun }
 
 defineProps({
   name: { type: String, required: true },
