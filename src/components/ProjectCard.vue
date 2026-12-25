@@ -5,37 +5,41 @@ defineProps({
 </script>
 
 <template>
-  <article class="card h-100">
-    <img :src="project.image" :alt="`Captura de ${project.title}`" class="card-img-top" />
-    <div class="card-body d-flex flex-column align-items-center">
-      <h2 class="card-title h3">{{ project.title }}</h2>
-      <p class="card-text">{{ project.description }}</p>
-      <a :href="project.url" class="btn btn-outline-light mt-auto">{{ project.linkLabel }}</a>
+  <article>
+    <img :src="project.image" :alt="`Captura de ${project.title}`" />
+    <div>
+      <h2>{{ project.title }}</h2>
+      <p>{{ project.description }}</p>
+      <a :href="project.url" class="button">{{ project.linkLabel }}</a>
     </div>
   </article>
 </template>
 
 <style scoped>
-.card {
-  max-width: 20rem;
-  margin: 0 auto;
-  background: black;
-  border-color: white;
+article {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 28px clamp(28px, 5vw, 72px);
+  align-items: center;
 }
 
-.card-img-top {
-  height: 200px;
-  object-fit: cover;
+article + article {
+  margin-top: clamp(56px, 7vw, 96px);
 }
 
-.card-title {
-  margin-bottom: 0.75rem;
-  color: white;
+img {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
 }
 
-.card-text {
-  color: white;
-  margin-bottom: 24px;
-  font-size: 100%;
+p {
+  margin: 14px 0 24px;
+}
+
+@media (max-width: 767px) {
+  article {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 </style>

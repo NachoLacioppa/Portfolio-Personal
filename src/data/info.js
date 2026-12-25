@@ -1,12 +1,22 @@
-export const skills = [
-  { name: 'Linux', level: 65 },
-  { name: 'Windows', level: 95 },
-  { name: '.NET Framework C#', level: 40 },
-  { name: 'JavaScript', level: 76 },
-  { name: 'Node.js & Vue.js', level: 66 },
-  { name: 'HTML5 & CSS', level: 65 },
-  { name: 'SQL Server & MySQL', level: 70 },
-  { name: 'Git', level: 50 },
+export const skillGroups = [
+  {
+    title: 'Desarrollo',
+    skills: [
+      { name: 'JavaScript', level: 76 },
+      { name: 'SQL Server & MySQL', level: 70 },
+      { name: 'Node.js & Vue.js', level: 66 },
+      { name: 'HTML5 & CSS', level: 65 },
+      { name: 'Git', level: 50 },
+      { name: '.NET Framework C#', level: 40 },
+    ],
+  },
+  {
+    title: 'Sistemas operativos',
+    skills: [
+      { name: 'Windows', level: 95 },
+      { name: 'Linux', level: 65 },
+    ],
+  },
 ]
 
 export const education = [

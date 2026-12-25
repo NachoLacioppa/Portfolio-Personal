@@ -6,39 +6,52 @@ const year = new Date().getFullYear()
 </script>
 
 <template>
-  <footer>
-    <h2 class="h3">Contacto</h2>
-    <ul class="nav justify-content-center">
+  <footer class="band">
+    <h2>Contacto</h2>
+    <ul>
       <li v-for="link in contactLinks" :key="link.icon">
-        <a class="nav-link" :href="link.href" :aria-label="link.label">
-          <AppIcon :name="link.icon" large />
-        </a>
+        <a :href="link.href"><AppIcon :name="link.icon" /> {{ link.label }}</a>
       </li>
     </ul>
-    <small>Portfolio de Ignacio Lacioppa | {{ year }} <AppIcon name="body" /></small>
+    <small>Portfolio de Ignacio Lacioppa | {{ year }}</small>
   </footer>
 </template>
 
 <style scoped>
 footer {
-  padding: 5px;
-  text-align: center;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 40px;
+  padding-block: 44px;
   color: white;
-  background-color: var(--gray);
+  background: var(--ink);
 }
 
-h2 {
-  margin-bottom: 0.5rem;
-  color: white;
+ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
 }
 
 a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
   color: white;
-  transition: 0.5s;
+  text-decoration: none;
 }
 
 a:hover {
-  color: var(--accent);
-  transform: scale(1.1);
+  color: white;
+  text-decoration: underline;
+}
+
+small {
+  flex-basis: 100%;
+  font-size: 14px;
+  color: #b9c0d6;
 }
 </style>

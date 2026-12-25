@@ -1,6 +1,6 @@
 # Portfolio personal
 
-Portfolio de Ignacio Lacioppa, hecho con Vue 3, Vue Router, Vite y Bootstrap 5.
+Portfolio de Ignacio Lacioppa, hecho con Vue 3, Vue Router y Vite.
 
 Sitio: https://nacholacioppa.github.io/Portfolio-Personal/
 

@@ -1,77 +1,80 @@
 <script setup>
-import { ref, watch } from 'vue'
-import { useRoute } from 'vue-router'
-import AppIcon from './AppIcon.vue'
-
 const links = [
   { to: '/experiencia', label: 'Experiencia' },
   { to: '/informacion', label: 'Más información' },
   { to: '/proyectos', label: 'Proyectos' },
 ]
-
-const route = useRoute()
-const open = ref(false)
-
-watch(() => route.path, () => (open.value = false))
 </script>
 
 <template>
-  <nav class="navbar navbar-expand-lg fixed-top" aria-label="Principal">
-    <div class="container">
-      <RouterLink class="navbar-brand" to="/" aria-label="Inicio" @click="open = false">
-        <AppIcon name="home" large />
-      </RouterLink>
-      <button
-        class="navbar-toggler"
-        type="button"
-        aria-controls="menu"
-        :aria-expanded="open"
-        aria-label="Abrir o cerrar el menú"
-        @click="open = !open"
-      >
-        <AppIcon name="grid" />
-      </button>
-      <div id="menu" class="collapse navbar-collapse" :class="{ show: open }">
-        <ul class="navbar-nav ms-auto">
-          <li v-for="link in links" :key="link.to" class="nav-item">
-            <RouterLink class="nav-link" :to="link.to" @click="open = false">{{ link.label }}</RouterLink>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </nav>
+  <header>
+    <RouterLink class="brand" to="/">Ignacio Lacioppa</RouterLink>
+    <nav aria-label="Principal">
+      <RouterLink v-for="link in links" :key="link.to" :to="link.to">{{ link.label }}</RouterLink>
+    </nav>
+  </header>
 </template>
 
 <style scoped>
-.navbar {
-  background-color: var(--gray);
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 32px;
+  padding: 10px max(var(--gutter), calc((100% - 1160px) / 2));
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
 }
 
-.navbar-brand,
-.nav-link {
-  color: white;
-  border-bottom: 1px solid transparent;
-  transition: 0.5s;
+a {
+  display: inline-block;
+  padding: 8px 0;
+  color: var(--ink);
+  text-decoration: none;
 }
 
-.navbar-brand:hover,
-.nav-link:hover,
-.nav-link.router-link-active {
-  color: var(--accent);
-  border-bottom-color: currentColor;
+.brand {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
-.navbar-brand:hover,
-.nav-link:hover {
-  transform: scale(1.1);
+nav {
+  display: flex;
+  gap: 28px;
 }
 
-.nav-item {
-  padding: 10px;
+nav a {
+  font-size: 16px;
+  white-space: nowrap;
+  font-weight: 500;
+  box-shadow: inset 0 0 0 var(--blue);
 }
 
-.navbar-toggler {
-  color: white;
-  font-size: 40px;
+a:hover {
+  color: var(--blue);
+}
+
+nav .router-link-active {
+  color: var(--blue);
+  box-shadow: inset 0 -2px 0 var(--blue);
+}
+
+@media (max-width: 575px) {
+  header {
+    position: static;
+  }
+
+  nav {
+    gap: 20px;
+  }
+
+  nav a {
+    font-size: 15px;
+  }
 }
 </style>

@@ -1,28 +1,75 @@
 <script setup>
+import { areas } from '../data/experience'
+
 defineProps({
   job: { type: Object, required: true },
 })
 </script>
 
 <template>
-  <article class="content-center">
-    <h2>
-      {{ job.role }} | <a :href="job.url">{{ job.company }}</a>
-    </h2>
-    <h3>{{ job.period }}</h3>
-    <p v-for="text in job.description" :key="text">{{ text }}</p>
+  <article>
+    <div class="meta">
+      <p class="period">{{ job.period.replace(' | ', '\n') }}</p>
+      <p class="area">
+        <span class="swatch" :style="{ background: `var(--area-${job.area})` }" />{{ areas[job.area] }}
+      </p>
+    </div>
+    <div>
+      <h2>{{ job.role }}</h2>
+      <p class="company">
+        <a :href="job.url">{{ job.company }}</a>
+      </p>
+      <p v-for="text in job.description" :key="text">{{ text }}</p>
+    </div>
   </article>
 </template>
 
 <style scoped>
-a {
-  color: white;
-  text-decoration: none;
-  transition: 0.5s;
+article {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 12px 48px;
+  padding-block: 36px;
+  border-top: 1px solid var(--line);
 }
 
-a:hover {
-  color: var(--accent);
-  text-decoration: underline;
+article:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+h2 {
+  font-size: 26px;
+}
+
+.period {
+  white-space: pre-line;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.area {
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+.swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 8px;
+  border-radius: 3px;
+}
+
+.company {
+  margin: 4px 0 12px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+@media (max-width: 767px) {
+  article {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 </style>

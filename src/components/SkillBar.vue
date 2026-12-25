@@ -7,30 +7,45 @@ defineProps({
 
 <template>
   <div class="skill">
-    <h3>{{ name }}</h3>
+    <span>{{ name }}</span>
     <div
-      class="progress"
-      role="progressbar"
+      class="track"
+      role="meter"
       :aria-label="name"
       :aria-valuenow="level"
       aria-valuemin="0"
       aria-valuemax="100"
     >
-      <div class="progress-bar progress-bar-striped progress-bar-animated" :style="{ width: `${level}%` }" />
+      <div class="fill" :style="{ width: `${level}%` }" />
     </div>
   </div>
 </template>
 
 <style scoped>
 .skill {
-  margin-bottom: 24px;
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  padding-block: 10px;
 }
 
-.progress {
-  height: 20px;
+.track {
+  height: 10px;
+  background: #e3e8ff;
+  border-radius: 4px;
 }
 
-.progress-bar {
-  background-color: rgb(38, 173, 26);
+.fill {
+  height: 100%;
+  background: var(--blue);
+  border-radius: 4px;
+}
+
+@media (max-width: 575px) {
+  .skill {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
 }
 </style>
